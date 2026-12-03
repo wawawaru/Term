@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace Term
 {
@@ -19,6 +20,16 @@ namespace Term
         {
             GridCellNumberPerRow = gridCellNumberPerRow;
             SingularCellPixelSize = cellSize;
+        }
+
+        public bool IsInside(Point cell)
+        {
+            return cell.X >= 0 && cell.X < GridCellNumberPerRow && cell.Y >= 0 && cell.Y < GridCellNumberPerRow;
+        }
+
+        public Point ToPixels(Point cell)
+        {
+            return new Point(cell.X * SingularCellPixelSize, cell.Y * SingularCellPixelSize);
         }
     }
 }
