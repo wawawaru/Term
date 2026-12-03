@@ -9,7 +9,7 @@ using System.Windows.Media.Animation;
 
 namespace Term
 {
-    internal class FoodOrange : Food
+    public class FoodOrange : Food
     {
         public FoodOrange(Point position, Brush fillBrush): base(position, fillBrush) 
         {
