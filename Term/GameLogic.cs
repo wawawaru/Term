@@ -18,7 +18,7 @@ namespace Term
         private ISaveService<Dictionary<GameMode, int>> recordSaver;
         private Dictionary<GameMode, int> records;
         private string path_to_records = "scores.json";
-        private Random _rng = new Random();
+        private Random rng = new Random();
 
         private double time_till_next_move;
 
@@ -28,6 +28,18 @@ namespace Term
             {
                 return records[CurrentMode];
             }
+        }
+
+        public GameLogic()
+        {
+            Grid = new SquareGrid(gridCellNumberPerRow: 25, cellSize: 20);
+            Objects = new List<InteractableObject>();
+
+            recordSaver = new SaveRecord();
+            records = recordSaver.Load(path_to_records);
+
+            CurrentMode = GameMode.Classic;
+            IsRunning = false;
         }
     }
 }
