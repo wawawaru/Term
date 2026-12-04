@@ -18,5 +18,31 @@ namespace Term
                 WriteIndented = true
             };
         }
+        public Dictionary<GameMode, int> Load(string path)
+        {
+            if (File.Exists(path))
+            {
+                string json = File.ReadAllText(path);
+                var records = JsonSerializer.Deserialize<Dictionary<GameMode, int>>(json, options);
+                if (records != null)
+                {
+                    if (!records.ContainsKey(GameMode.Classic))
+                    {
+                        records[GameMode.Classic] = 0;
+                    }
+                    if (!records.ContainsKey(GameMode.Hard))
+                    {
+                        records[GameMode.Hard] = 0;
+                    }
+                    return records;
+                }
+            }
+
+            return new Dictionary<GameMode, int>
+            {
+                { GameMode.Classic, 0 },
+                { GameMode.Hard, 0 }
+            };
+        }
     }
 }
