@@ -9,9 +9,8 @@ namespace Term
 {
     public abstract class Wall : InteractableObject
     {
-        protected Wall(Brush fillBrush) : base(fillBrush)
+        protected Wall() : base(Brushes.Black)
         {
-            fillBrush = Brushes.Black;
         }
     }
 }
