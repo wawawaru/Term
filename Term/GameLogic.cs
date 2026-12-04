@@ -111,5 +111,11 @@ namespace Term
                 FieldUpdated?.Invoke();
             }
         }
+        public void OnFoodEaten(Food eatenFood)
+        {
+            Objects.Remove(eatenFood);
+            SpawnRandomFood();
+            StatsChanged?.Invoke();
+        }
     }
 }
