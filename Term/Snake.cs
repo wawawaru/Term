@@ -111,5 +111,15 @@ namespace Term
                 }
             }
         }
+
+        public bool CheckSelfCollision()
+        {
+            for (int i = 1; i < Segments.Count; i++)
+            {
+                if (Segments[i] == Head)
+                    return true;
+            }
+            return false;
+        }
     }
 }
