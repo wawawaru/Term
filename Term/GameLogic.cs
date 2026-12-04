@@ -45,5 +45,27 @@ namespace Term
             CurrentMode = GameMode.Classic;
             IsRunning = false;
         }
+
+        public void StartGame(GameMode mode)
+        {
+            CurrentMode = mode;
+            Objects.Clear();
+            time_till_next_move = 0;
+
+            Point start_position = new Point(Grid.GridCellNumberPerRow / 2, Grid.GridCellNumberPerRow / 2);
+            Snake = new Snake(start_position);
+
+            if (CurrentMode == GameMode.Hard)
+            {
+                SpawnRandomWalls(wallsCount: 6);
+            }
+
+            SpawnRandomFood();
+
+            IsRunning = true;
+            StatsChanged?.Invoke();
+            FieldUpdated?.Invoke();
+        }
+
     }
 }
