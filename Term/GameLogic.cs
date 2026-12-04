@@ -134,5 +134,12 @@ namespace Term
             FieldUpdated?.Invoke();
             GameOver?.Invoke(reason + recordNote);
         }
+        public void ChangeSnakeDirection(Direction newDirection)
+        {
+            if (IsRunning && Snake != null)
+            {
+                Snake.ChangeDirection(newDirection);
+            }
+        }
     }
 }
