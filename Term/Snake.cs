@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Shapes;
 
 namespace Term
 {
@@ -120,6 +121,26 @@ namespace Term
                     return true;
             }
             return false;
+        }
+
+        public List<Rectangle> GetSprites(SquareGrid grid)
+        {
+            List<Rectangle> sprites = new List<Rectangle>();
+            foreach (Point segment in Segments)
+            {
+                Rectangle rect = new Rectangle
+                {
+                    Width = grid.SingularCellPixelSize,
+                    Height = grid.SingularCellPixelSize,
+                    Fill = fillBrush,
+                    Stroke = Brushes.DarkGreen,
+                    StrokeThickness = 1
+                };
+                Point pixelPos = grid.ToPixels(segment);
+                rect.RenderTransform = new TranslateTransform(pixelPos.X, pixelPos.Y);
+                sprites.Add(rect);
+            }
+            return sprites;
         }
     }
 }
