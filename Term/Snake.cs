@@ -53,5 +53,36 @@ namespace Term
 
             CurrentDirection = newDirection;
         }
+        public void Move()
+        {
+            Point newHead = NewHeadPosition();
+            Segments.Insert(0, newHead);
+
+            if (pendingGrowth > 0)
+            {
+                pendingGrowth = pendingGrowth - 1;
+            }
+            else
+            {
+                Segments.RemoveAt(Segments.Count - 1);
+            }
+        }
+        private Point NewHeadPosition()
+        {
+            Point head = Head;
+            switch (CurrentDirection)
+            {
+                case Direction.Up:
+                    return new Point(head.X, head.Y - 1);
+                case Direction.Down:
+                    return new Point(head.X, head.Y + 1);
+                case Direction.Left:
+                    return new Point(head.X - 1, head.Y);
+                case Direction.Right:
+                    return new Point(head.X + 1, head.Y);
+                default:
+                    return head;
+            }
+        }
     }
 }
