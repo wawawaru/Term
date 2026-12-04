@@ -67,5 +67,22 @@ namespace Term
             FieldUpdated?.Invoke();
         }
 
+        public void Update(double deltaSeconds)
+        {
+            if (!IsRunning) return;
+
+            Snake.UpdateEffects(deltaSeconds);
+
+            double stepInterval = Math.Max(0.06, 0.28 - (Snake.BaseSpeed * 0.03));
+            time_till_next_move = time_till_next_move + deltaSeconds;
+
+            if (time_till_next_move >= stepInterval)
+            {
+                time_till_next_move = 0;
+                MakeStep();
+            }
+
+            StatsChanged?.Invoke();
+        }
     }
 }
