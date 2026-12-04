@@ -84,5 +84,32 @@ namespace Term
 
             StatsChanged?.Invoke();
         }
+        private void MakeStep()
+        {
+            Snake.Move();
+
+            if (!Grid.IsInside(Snake.Head))
+            {
+                TriggerGameOver("Смерть");
+                return;
+            }
+
+            if (Snake.CheckSelfCollision())
+            {
+                TriggerGameOver("Смерть");
+                return;
+            }
+
+            InteractableObject collidedObj = Objects.FirstOrDefault(obj => obj.Occupies(Snake.Head));
+            if (collidedObj != null)
+            {
+                collidedObj.OnCollision(Snake, this);
+            }
+
+            if (IsRunning)
+            {
+                FieldUpdated?.Invoke();
+            }
+        }
     }
 }
