@@ -44,5 +44,10 @@ namespace Term
                 { GameMode.Hard, 0 }
             };
         }
+        public void Save(Dictionary<GameMode, int> data, string path)
+        {
+            string json = JsonSerializer.Serialize(data, options);
+            File.WriteAllText(path, json);
+        }
     }
 }
