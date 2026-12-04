@@ -36,5 +36,22 @@ namespace Term
             tempSpeedModifier = 0;
             effectTimeRemaining = 0;
         }
+
+        public void ChangeDirection(Direction newDirection)
+        {
+            if (Length > 1)
+            {
+                if (CurrentDirection == Direction.Up && newDirection == Direction.Down) 
+                    { return; }
+                if (CurrentDirection == Direction.Down && newDirection == Direction.Up)
+                    { return; }
+                if (CurrentDirection == Direction.Left && newDirection == Direction.Right)
+                    { return; }
+                if (CurrentDirection == Direction.Right && newDirection == Direction.Left)
+                    { return; }
+            }
+
+            CurrentDirection = newDirection;
+        }
     }
 }
