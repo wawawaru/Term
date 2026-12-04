@@ -84,5 +84,32 @@ namespace Term
                     return head;
             }
         }
+
+        public void LengthGrow(int segmentsCount)
+        {
+            if (segmentsCount > 0)
+                pendingGrowth = pendingGrowth + segmentsCount;
+        }
+        public void IncreaseBaseSpeed(int amount)
+        {
+            BaseSpeed = BaseSpeed + amount;
+        }
+        public void ApplyTemporarySpeed(int speedModifier, double durationSeconds)
+        {
+            tempSpeedModifier = speedModifier;
+            effectTimeRemaining = durationSeconds;
+        }
+        public void UpdateEffects(double deltaSeconds)
+        {
+            if (effectTimeRemaining > 0)
+            {
+                effectTimeRemaining = effectTimeRemaining - deltaSeconds;
+                if (effectTimeRemaining <= 0)
+                {
+                    effectTimeRemaining = 0;
+                    tempSpeedModifier = 0;
+                }
+            }
+        }
     }
 }
