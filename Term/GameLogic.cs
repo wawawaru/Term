@@ -9,6 +9,10 @@ namespace Term
 {
     internal class GameLogic
     {
+        public event Action FieldUpdated;
+        public event Action StatsChanged;
+        public event Action<string> GameOver;
+
         public SquareGrid Grid { get; private set; }
         public Snake Snake { get; private set; }
         public List<InteractableObject> Objects { get; private set; }
