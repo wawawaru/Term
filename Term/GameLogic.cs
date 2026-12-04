@@ -90,13 +90,13 @@ namespace Term
 
             if (!Grid.IsInside(Snake.Head))
             {
-                TriggerGameOver("Смерть");
+                TriggerGameOver("Смерть от стенки");
                 return;
             }
 
             if (Snake.CheckSelfCollision())
             {
-                TriggerGameOver("Смерть");
+                TriggerGameOver("Смерть от себя-поедания");
                 return;
             }
 
@@ -116,6 +116,23 @@ namespace Term
             Objects.Remove(eatenFood);
             SpawnRandomFood();
             StatsChanged?.Invoke();
+        }
+        public void TriggerGameOver(string reason)
+        {
+            if (!IsRunning) return;
+            IsRunning = false;
+
+            string recordNote = "";
+            if (Snake.Length > records[CurrentMode])
+            {
+                records[CurrentMode] = Snake.Length;
+                recordSaver.Save(records, path_to_records);
+                recordNote = $"\nНовый рекорд для режима {CurrentMode}: {Snake.Length}!";
+            }
+
+            StatsChanged?.Invoke();
+            FieldUpdated?.Invoke();
+            GameOver?.Invoke(reason + recordNote);
         }
     }
 }
