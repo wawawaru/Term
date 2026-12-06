@@ -36,7 +36,7 @@ namespace Term
 
         public GameLogic()
         {
-            Grid = new SquareGrid(gridCellNumberPerRow: 25, cellSize: 20);
+            Grid = new SquareGrid(gridCellNumberPerRow: 12, cellSize: 35);
             Objects = new List<InteractableObject>();
 
             recordSaver = new SaveRecord();
@@ -57,7 +57,7 @@ namespace Term
 
             if (CurrentMode == GameMode.Hard)
             {
-                SpawnRandomWalls(number_of_walls: 6);
+                SpawnRandomWalls(number_of_walls: 3);
             }
 
             SpawnRandomFood();
@@ -236,9 +236,9 @@ namespace Term
 
                 if (candidate is Wall)
                 {
-                    for (int dx = -1; dx <= 1; dx++)
+                    for (int dx = -2; dx <= 2; dx++)
                     {
-                        for (int dy = -1; dy <= 1; dy++)
+                        for (int dy = -2; dy <= 2; dy++)
                         {
                             Point neighbor = new Point(cell.X + dx, cell.Y + dy);
                             if (Objects.Any(obj => obj is Wall && obj.Occupies(neighbor)))

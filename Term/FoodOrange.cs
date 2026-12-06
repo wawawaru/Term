@@ -3,15 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Media;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 
 namespace Term
 {
     public class FoodOrange : Food
     {
-        public FoodOrange(Point position) : base(position, Brushes.Orange) { }
+        private static readonly Brush OrangeBrush = new ImageBrush(
+            new BitmapImage(new Uri("C:\\Prog_Inter_Sem3\\Term\\Term\\Assets\\Orange.png"))
+        );
+        public FoodOrange(Point position) : base(position, OrangeBrush) { }
 
         protected override void ApplyEffect(Snake snake)
         {

@@ -8,4 +8,24 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Assets\Apple.png" />
+    <None Remove="Assets\Field.png" />
+    <None Remove="Assets\Meatball.png" />
+    <None Remove="Assets\Orange.png" />
+    <None Remove="Assets\SnakeHead.png" />
+    <None Remove="Assets\SnakeSegment.png" />
+    <None Remove="Assets\Wall.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Apple.png" />
+    <Resource Include="Assets\Field.png" />
+    <Resource Include="Assets\Meatball.png" />
+    <Resource Include="Assets\Orange.png" />
+    <Resource Include="Assets\SnakeHead.png" />
+    <Resource Include="Assets\SnakeSegment.png" />
+    <Resource Include="Assets\Wall.png" />
+  </ItemGroup>
+
 </Project>

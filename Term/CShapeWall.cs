@@ -15,9 +15,10 @@ namespace Term
             OccupiedCells.Add(new Point(start.X, start.Y));
 
             OccupiedCells.Add(new Point(start.X, start.Y + 1));
-
             OccupiedCells.Add(new Point(start.X, start.Y + 2));
-            OccupiedCells.Add(new Point(start.X + 1, start.Y + 2));
+
+            OccupiedCells.Add(new Point(start.X, start.Y + 3));
+            OccupiedCells.Add(new Point(start.X + 1, start.Y + 3));
         }
     }
 }

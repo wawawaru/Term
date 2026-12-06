@@ -16,8 +16,15 @@
             <ColumnDefinition Width="210"/>
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="2" Background="#F4F4F4">
-            <Canvas x:Name="GameCanvas" Width="500" Height="500"/>
+        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="2" Background="#F4F4F4" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Canvas x:Name="GameCanvas">
+                <Canvas.Background>
+                    <ImageBrush ImageSource="C:\Prog_Inter_Sem3\Term\Term\Assets\Field.png"
+                        TileMode="Tile"
+                        Viewport="0,0,42,42"
+                        ViewportUnits="Absolute"/>
+                </Canvas.Background>
+            </Canvas>
         </Border>
 
         <StackPanel Grid.Column="1" Margin="15,0,0,0">

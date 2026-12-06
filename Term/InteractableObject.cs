@@ -36,8 +36,8 @@ namespace Term
                     Width = grid.SingularCellPixelSize,
                     Height = grid.SingularCellPixelSize,
                     Fill = fillBrush,
-                    Stroke = Brushes.Black,
-                    StrokeThickness = 1
+                    //Stroke = Brushes.Black,
+                    //StrokeThickness = 1
                 };
 
                 Point pixelPos = grid.ToPixels(cell);

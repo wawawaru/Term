@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
 namespace Term
@@ -26,8 +27,21 @@ namespace Term
         private int pendingGrowth;
         private int tempSpeedModifier;
         private double effectTimeRemaining;
-        private Brush fillBrush = Brushes.Green;
 
+        private static readonly Brush HeadBrush = LoadBrush("C:\\Prog_Inter_Sem3\\Term\\Term\\Assets\\SnakeHead.png", Brushes.DarkGreen);
+        private static readonly Brush BodyBrush = LoadBrush("C:\\Prog_Inter_Sem3\\Term\\Term\\Assets\\SnakeSegment.png", Brushes.Green);
+        private static Brush LoadBrush(string uriPath, Brush fallbackBrush)
+        {
+            try
+            {
+                BitmapImage bitmap = new BitmapImage(new Uri(uriPath));
+                return new ImageBrush(bitmap);
+            }
+            catch
+            {
+                return fallbackBrush;
+            }
+        }
         public Snake(Point startPosition)
         {
             Segments = new List<Point> { startPosition };
@@ -126,20 +140,46 @@ namespace Term
         public List<Rectangle> GetSprites(SquareGrid grid)
         {
             List<Rectangle> sprites = new List<Rectangle>();
-            foreach (Point segment in Segments)
+            double cellSize = grid.SingularCellPixelSize;
+
+            for (int i = 0; i < Segments.Count; i++)
             {
+                bool isHead = (i == 0);
+
                 Rectangle rect = new Rectangle
                 {
-                    Width = grid.SingularCellPixelSize,
-                    Height = grid.SingularCellPixelSize,
-                    Fill = fillBrush,
-                    Stroke = Brushes.DarkGreen,
-                    StrokeThickness = 1
+                    Width = cellSize,
+                    Height = cellSize,
+                    Fill = isHead ? HeadBrush : BodyBrush
                 };
-                Point pixelPos = grid.ToPixels(segment);
-                rect.RenderTransform = new TranslateTransform(pixelPos.X, pixelPos.Y);
+
+                TransformGroup transforms = new TransformGroup();
+
+                if (isHead)
+                {
+                    double angle = 0;
+                    switch (CurrentDirection)
+                    {
+                        case Direction.Down:
+                            angle = 90;
+                            break;
+                        case Direction.Left:
+                            angle = 180;
+                            break;
+                        case Direction.Up:
+                            angle = 270;
+                            break;
+                    }
+                    transforms.Children.Add(new RotateTransform(angle, cellSize / 2, cellSize / 2));
+                }
+
+                Point pixelPos = grid.ToPixels(Segments[i]);
+                transforms.Children.Add(new TranslateTransform(pixelPos.X, pixelPos.Y));
+                rect.RenderTransform = transforms;
+
                 sprites.Add(rect);
             }
+
             return sprites;
         }
 
