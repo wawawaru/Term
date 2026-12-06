@@ -15,7 +15,7 @@ namespace Term
         protected override void ApplyEffect(Snake snake)
         {
             snake.LengthGrow(1);
-            snake.SpeedIncrease(1);
+            snake.IncreaseBaseSpeed(1);
         }
     }
 }

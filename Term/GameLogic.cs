@@ -7,7 +7,7 @@ using System.Windows;
 
 namespace Term
 {
-    internal class GameLogic
+    public class GameLogic
     {
         public event Action FieldUpdated;
         public event Action StatsChanged;
