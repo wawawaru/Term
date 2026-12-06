@@ -15,5 +15,11 @@ namespace Term
             OccupiedCells.Add(position);
         }
         protected abstract void ApplyEffect(Snake snake);
+
+        public override void OnCollision(Snake snake, GameLogic logic)
+        {
+            ApplyEffect(snake);
+            logic.OnFoodEaten(this);
+        }
     }
 }

@@ -11,10 +11,8 @@ namespace Term
 {
     public class FoodMeatball : Food
     {
-        public FoodMeatball(Point position, Brush fillBrush) : base(position, fillBrush)
-        {
-            fillBrush = Brushes.Brown;
-        }
+        public FoodMeatball(Point position) : base(position, Brushes.Brown) { }
+       
         protected override void ApplyEffect(Snake snake)
         {
             snake.LengthGrow(3);

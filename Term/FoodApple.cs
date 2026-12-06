@@ -11,14 +11,11 @@ namespace Term
 {
     public class FoodApple : Food
     {
-        public FoodApple(Point position, Brush fillBrush) : base(position, fillBrush) 
-        {
-            fillBrush = Brushes.Red;
-        }
+        public FoodApple(Point position) : base(position, Brushes.Red) {}
         protected override void ApplyEffect(Snake snake)
         {
             snake.LengthGrow(1);
-            snake.SpeedIncrease(1);
+            snake.IncreaseBaseSpeed(1);
         }
     }
 }

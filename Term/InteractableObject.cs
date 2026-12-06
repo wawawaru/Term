@@ -46,5 +46,7 @@ namespace Term
             }
             return sprites;
         }
+
+        public abstract void OnCollision(Snake snake, GameLogic logic);
     }
 }

@@ -12,5 +12,10 @@ namespace Term
         protected Wall() : base(Brushes.Black)
         {
         }
+
+        public override void OnCollision(Snake snake, GameLogic logic)
+        {
+            logic.TriggerGameOver("Смерть от препятствия");
+        }
     }
 }
