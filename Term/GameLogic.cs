@@ -141,5 +141,36 @@ namespace Term
                 Snake.ChangeDirection(newDirection);
             }
         }
+
+
+        private void SpawnRandomFood()
+        {
+            int max_attempts_to_spawn = 250;
+
+            for (int attempt = 0; attempt < max_attempts_to_spawn; attempt++)
+            {
+                int x = rng.Next(0, Grid.GridCellNumberPerRow);
+                int y = rng.Next(0, Grid.GridCellNumberPerRow);
+                Point position_of_food = new Point(x, y);
+
+                Food candidateFood = CreateRandomFoodAt(position_of_food);
+
+                if (CanPlaceObject(candidateFood))
+                {
+                    Objects.Add(candidateFood);
+                    return;
+                }
+            }
+        }
+        private Food CreateRandomFoodAt(Point position)
+        {
+            int roll = rng.Next(0, 100);
+            if (roll < 60)
+                return new FoodApple(position);
+            else if (roll < 80)
+                return new FoodOrange(position);
+            else
+                return new FoodMeatball(position);
+        }
     }
 }
