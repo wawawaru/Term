@@ -21,7 +21,7 @@
                 <Canvas.Background>
                     <ImageBrush ImageSource="C:\Prog_Inter_Sem3\Term\Term\Assets\Field.png"
                         TileMode="Tile"
-                        Viewport="0,0,42,42"
+                        Viewport="0,0,50,50"
                         ViewportUnits="Absolute"/>
                 </Canvas.Background>
             </Canvas>
