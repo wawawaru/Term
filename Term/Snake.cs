@@ -142,5 +142,11 @@ namespace Term
             }
             return sprites;
         }
+
+        public int CurrentSpeed
+        {
+            get { return Math.Max(1, BaseSpeed + tempSpeedModifier); }
+        }
     }
+
 }
