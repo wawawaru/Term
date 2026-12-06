@@ -19,7 +19,7 @@ namespace Term
         public GameMode CurrentMode { get; private set; }
         public bool IsRunning { get; private set; }
 
-        private ISaveService<Dictionary<GameMode, int>> recordSaver;
+        private InterfaceSaveRecord<Dictionary<GameMode, int>> recordSaver;
         private Dictionary<GameMode, int> records;
         private string path_to_records = "scores.json";
         private Random rng = new Random();
