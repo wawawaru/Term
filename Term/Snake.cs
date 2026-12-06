@@ -68,7 +68,7 @@ namespace Term
                 Segments.RemoveAt(Segments.Count - 1);
             }
         }
-        private Point NewHeadPosition()
+        public Point NewHeadPosition()
         {
             Point head = Head;
             switch (CurrentDirection)

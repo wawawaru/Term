@@ -86,13 +86,22 @@ namespace Term
         }
         private void MakeStep()
         {
-            Snake.Move();
+            Point new_head = Snake.NewHeadPosition();
 
-            if (!Grid.IsInside(Snake.Head))
+            if (!Grid.IsInside(new_head))
             {
                 TriggerGameOver("Смерть от стенки");
                 return;
             }
+
+            InteractableObject collidedObj = Objects.FirstOrDefault(obj => obj.Occupies(new_head));
+            if (collidedObj is Wall)
+            {
+                collidedObj.OnCollision(Snake, this);
+                return;
+            }
+
+            Snake.Move();
 
             if (Snake.CheckSelfCollision())
             {
@@ -100,7 +109,6 @@ namespace Term
                 return;
             }
 
-            InteractableObject collidedObj = Objects.FirstOrDefault(obj => obj.Occupies(Snake.Head));
             if (collidedObj != null)
             {
                 collidedObj.OnCollision(Snake, this);
