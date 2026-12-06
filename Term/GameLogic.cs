@@ -57,7 +57,7 @@ namespace Term
 
             if (CurrentMode == GameMode.Hard)
             {
-                SpawnRandomWalls(wallsCount: 6);
+                SpawnRandomWalls(number_of_walls: 6);
             }
 
             SpawnRandomFood();
@@ -171,6 +171,42 @@ namespace Term
                 return new FoodOrange(position);
             else
                 return new FoodMeatball(position);
+        }
+
+        private void SpawnRandomWalls(int number_of_walls)
+        {
+            int walls_already_spawned = 0;
+            int max_attempts_to_spawn_walls = number_of_walls * 60;
+
+            for (int attempt = 0; attempt < max_attempts_to_spawn_walls && walls_already_spawned < number_of_walls; attempt++)
+            {
+                int x = rng.Next(0, Grid.GridCellNumberPerRow);
+                int y = rng.Next(0, Grid.GridCellNumberPerRow);
+                Point start_position = new Point(x, y);
+
+                Wall selected_wall = Wall_Randomizer(start_position);
+
+                if (CanPlaceObject(selected_wall, avoidSnakeSpawnZone: true))
+                {
+                    Objects.Add(selected_wall);
+                    walls_already_spawned = walls_already_spawned + 1;
+                }
+            }
+        }
+        private Wall Wall_Randomizer(Point start_position)
+        {
+            int type_of_wall = rng.Next(0, 3);
+            switch (type_of_wall)
+            {
+                case 0:
+                    int regular_wall_length = rng.Next(1, 4);
+                    bool horizontal_or_not = rng.Next(0, 2) == 0;
+                    return new RegularWall(start_position, regular_wall_length, horizontal_or_not);
+                case 1:
+                    return new LShapeWall(start_position);
+                default:
+                    return new CShapeWall(start_position);
+            }
         }
     }
 }
