@@ -208,5 +208,30 @@ namespace Term
                     return new CShapeWall(start_position);
             }
         }
+
+        private bool CanPlaceObject(InteractableObject candidate, bool avoidSnakeSpawnZone = false)
+        {
+            foreach (Point cell in candidate.OccupiedCells)
+            {
+                if (!Grid.IsInside(cell))
+                    return false;
+
+                if (Snake.Segments.Contains(cell))
+                    return false;
+
+                if (Objects.Any(obj => obj.Occupies(cell)))
+                    return false;
+
+                if (avoidSnakeSpawnZone)
+                {
+                    if (Math.Abs(cell.Y - Snake.Head.Y) <= 1 &&
+                        cell.X >= Snake.Head.X && cell.X <= Snake.Head.X + 4)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
     }
 }
