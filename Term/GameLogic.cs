@@ -71,18 +71,22 @@ namespace Term
         {
             if (!IsRunning) return;
 
+            int old_speed = Snake.CurrentSpeed;
             Snake.UpdateEffects(deltaSeconds);
 
-            double stepInterval = Math.Max(0.06, 0.28 - (Snake.CurrentSpeed * 0.03));
-            time_till_next_move = time_till_next_move + deltaSeconds;
+            if (Snake.CurrentSpeed != old_speed)
+            {
+                StatsChanged?.Invoke();
+            }
+
+            double stepInterval = Math.Max(0.04, 0.30 / (1 + (Snake.CurrentSpeed - 1) * 0.35));
+            time_till_next_move += deltaSeconds;
 
             if (time_till_next_move >= stepInterval)
             {
                 time_till_next_move = 0;
                 MakeStep();
             }
-
-            StatsChanged?.Invoke();
         }
         private void MakeStep()
         {
@@ -229,6 +233,21 @@ namespace Term
 
                 if (Objects.Any(obj => obj.Occupies(cell)))
                     return false;
+
+                if (candidate is Wall)
+                {
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        for (int dy = -1; dy <= 1; dy++)
+                        {
+                            Point neighbor = new Point(cell.X + dx, cell.Y + dy);
+                            if (Objects.Any(obj => obj is Wall && obj.Occupies(neighbor)))
+                            {
+                                return false;
+                            }
+                        }
+                    }
+                }
 
                 if (avoidSnakeSpawnZone)
                 {
