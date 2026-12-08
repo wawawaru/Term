@@ -102,8 +102,13 @@ namespace Term
 
         public void LengthGrow(int segmentsCount)
         {
-            if (segmentsCount > 0)
-                pendingGrowth = pendingGrowth + segmentsCount;
+            if (segmentsCount <= 0) return;
+
+            Point tail = Segments[Segments.Count - 1];
+            for (int i = 0; i < segmentsCount; i++)
+            {
+                Segments.Add(tail);
+            }
         }
         public void IncreaseBaseSpeed(int amount)
         {

@@ -5,59 +5,197 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Term"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800"
+        Title="MainWindow"
         SizeToContent="WidthAndHeight"
         ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen"
-        PreviewKeyDown="Window_PreviewKeyDown">
-    <Grid Margin="15">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="210"/>
-        </Grid.ColumnDefinitions>
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Background="White">
+        
+    <Window.Resources>
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="#EFE4B8"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="12"/>
+            <Setter Property="CornerRadius" Value="30"/>
+            <Setter Property="Padding" Value="30"/>
+        </Style>
 
-        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="2" Background="#F4F4F4" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <Canvas x:Name="GameCanvas">
-                <Canvas.Background>
-                    <ImageBrush ImageSource="C:\Prog_Inter_Sem3\Term\Term\Assets\Field.png"
-                        TileMode="Tile"
-                        Viewport="0,0,50,50"
-                        ViewportUnits="Absolute"/>
-                </Canvas.Background>
-            </Canvas>
+        <Style x:Key="GreenGameButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Green"/>
+            <Setter Property="Foreground" Value="Chartreuse"/>
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="ExtraBold"/>
+            <Setter Property="FontFamily" Value="Comic Sans MS"/>
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="Width" Value="240"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="DarkGreen"
+                                BorderThickness="6"
+                                CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="ForestGreen"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="Green"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid MinWidth="480" MinHeight="530" Margin="15">
+
+        <Border x:Name="GameFrameBorder"
+                Background="#EFE4B8"
+                BorderBrush="Black"
+                BorderThickness="12"
+                CornerRadius="30"
+                Padding="20,14,20,20"
+                Visibility="Collapsed">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="ScoreText"
+                           Grid.Row="0"
+                           Text="СЧЁТ: 1"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           FontFamily="Comic Sans MS"
+                           Foreground="Black"
+                           Margin="4,0,0,10"/>
+
+                <Border Grid.Row="1"
+                        BorderBrush="Firebrick"
+                        BorderThickness="6"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                    <Canvas x:Name="GameCanvas">
+                        <Canvas.Background>
+                            <ImageBrush ImageSource="Assets/Field.png"
+                                        TileMode="Tile"
+                                        Viewport="0,0,50,50"
+                                        ViewportUnits="Absolute"/>
+                        </Canvas.Background>
+                    </Canvas>
+                </Border>
+            </Grid>
         </Border>
 
-        <StackPanel Grid.Column="1" Margin="15,0,0,0">
-            <TextBlock Text="ЗМЕЙКА" FontSize="22" FontWeight="Bold" Margin="0,0,0,15"/>
+        <Grid x:Name="GameOverOverlay"
+              Visibility="Collapsed">
+            <Border Background="#55000000" CornerRadius="30"/>
 
-            <TextBlock Text="Режим игры:" FontWeight="SemiBold"/>
-            <TextBlock x:Name="ModeText" Text="Классический" FontSize="14" Margin="0,2,0,10"/>
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Width="370"
+                    Height="240"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="КОНЕЦ ИГРЫ"
+                               FontSize="25"
+                               Foreground="Black"
+                               FontWeight="ExtraBold"
+                               FontFamily="Comic Sans MS"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,6"/>
 
-            <TextBlock Text="Текущая длина (счёт):" FontWeight="SemiBold"/>
-            <TextBlock x:Name="ScoreText" Text="1" FontSize="18" FontWeight="Bold" Foreground="DarkGreen" Margin="0,2,0,10"/>
+                    <TextBlock x:Name="GameOverReasonText"
+                               Text=""
+                               FontSize="12"
+                               FontFamily="Comic Sans MS"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Foreground="Black"
+                               Margin="0,0,0,18"/>
 
-            <TextBlock Text="Текущая скорость:" FontWeight="SemiBold"/>
-            <TextBlock x:Name="SpeedText" Text="1" FontSize="14" Margin="0,2,0,10"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Style="{StaticResource GreenGameButtonStyle}"
+                                Width="110" Height="64"
+                                Margin="0,0,20,0"
+                                ToolTip="В главное меню"
+                                Click="Home_Click">
+                            <TextBlock Text="ДОМОЙ" FontSize="20" FontWeight="ExtraBold"/>
+                        </Button>
 
-            <TextBlock Text="Рекорд режима:" FontWeight="SemiBold"/>
-            <TextBlock x:Name="RecordText" Text="0" FontSize="16" FontWeight="Bold" Foreground="DarkBlue" Margin="0,2,0,20"/>
-
-            <Button Content="Старт: Классика" Height="35" Margin="0,0,0,10" 
-                    Focusable="False" Click="StartClassic_Click"/>
-            <Button Content="Старт: Сложный (Стены)" Height="35" Margin="0,0,0,20" 
-                    Focusable="False" Click="StartHard_Click"/>
-
-            <Border BorderBrush="Gray" BorderThickness="1" Padding="8" Background="#FAFAFA">
-                <StackPanel>
-                    <TextBlock Text="Объекты на поле:" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                    <TextBlock Text="■ Яблоко: +1 длина, +1 скорость" FontSize="11" Foreground="Red"/>
-                    <TextBlock Text="■ Апельсин: +3 скорость (3с)" FontSize="11" Foreground="DarkOrange"/>
-                    <TextBlock Text="■ Тефтеля: +3 длина, -3 скор. (3с)" FontSize="11" Foreground="Brown"/>
-                    <TextBlock Text="■ Стена: столкновение = проигрыш" FontSize="11" Foreground="Black"/>
+                        <Button Style="{StaticResource GreenGameButtonStyle}"
+                                Width="110" Height="64"
+                                ToolTip="Играть снова"
+                                Click="Restart_Click">
+                            <TextBlock Text="СНОВА" FontSize="20" FontWeight="ExtraBold"/>
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
             </Border>
+        </Grid>
 
-            <TextBlock Text="Управление: Стрелки или WASD" FontSize="11" Foreground="Gray" Margin="0,10,0,0"/>
-        </StackPanel>
+        <Border x:Name="ModeSelectOverlay"
+                Style="{StaticResource CardBorderStyle}"
+                Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="РЕЖИМ"
+                           FontSize="36"
+                           FontWeight="ExtraBold"
+                           FontFamily="Comic Sans MS"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,35"/>
+
+                <TextBlock x:Name="ClassicRecordText"
+                           Text="РЕКОРД: 0"
+                           FontSize="16"
+                           FontWeight="ExtraBold"
+                           FontFamily="Comic Sans MS"
+                           Margin="4,0,0,4"/>
+                <Button Content="ОБЫЧНЫЙ"
+                        Style="{StaticResource GreenGameButtonStyle}"
+                        Margin="0,0,0,30"
+                        Click="StartClassic_Click"/>
+
+                <TextBlock x:Name="HardRecordText"
+                           Text="РЕКОРД: 0"
+                           FontSize="16"
+                           FontWeight="ExtraBold"
+                           FontFamily="Comic Sans MS"
+                           Margin="4,0,0,4"/>
+                <Button Content="СЛОЖНЫЙ"
+                        Style="{StaticResource GreenGameButtonStyle}"
+                        Click="StartHard_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="MenuOverlay"
+                Style="{StaticResource CardBorderStyle}"
+                Visibility="Visible">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="ЗМЕЙКА"
+                           FontSize="60"
+                           Foreground="Black"
+                           FontWeight="Black"
+                           FontFamily="Comic Sans MS"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,50"/>
+
+                <Button Content="ИГРАТЬ"
+                        Style="{StaticResource GreenGameButtonStyle}"
+                        Click="PlayMenu_Click"/>
+            </StackPanel>
+        </Border>
+
     </Grid>
 </Window>

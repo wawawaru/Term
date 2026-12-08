@@ -260,5 +260,9 @@ namespace Term
             }
             return true;
         }
+        public int GetRecord(GameMode mode)
+        {
+            return records[mode];
+        }
     }
 }
